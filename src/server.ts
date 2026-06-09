@@ -1,4 +1,5 @@
 import config from "./config/envConfig";
+import connectDb from "./config/dbConfig";
 import fastify, { FastifyRequest, FastifyReply } from "fastify";
 import cors from "@fastify/cors";
 import logger from "./services/logger";
@@ -22,6 +23,7 @@ app.get('/health', (req: FastifyRequest, res: FastifyReply) => {
 
 const startServer = async () => {
     try{
+        await connectDb();
         const address = await app.listen({ 
             port: PORT || 3000, 
             host: "0.0.0.0" 
