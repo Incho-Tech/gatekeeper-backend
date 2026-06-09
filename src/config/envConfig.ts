@@ -10,6 +10,9 @@ const TAG = "CONFIG";
 const mandatoryEnvironmentConstants = [
   "APP_ENV",
   "PORT",
+  "MONGODB_USERNAME",
+  "MONGODB_PASSWORD",
+  "MONGODB_HOST"
 ];
 
 const missingEnvironmentVariables = mandatoryEnvironmentConstants.filter(
@@ -38,6 +41,9 @@ if (missingEnvironmentVariables.length > 0) {
 const config = {
   APP_ENV: process.env.APP_ENV || EAPP_ENV.DEVELOPMENT,
   PORT: parseInt(process.env.PORT || "0", 10) || 4000,
+  MONGODB_USERNAME: process.env.MONGODB_USERNAME || "",
+  MONGODB_PASSWORD: process.env.MONGODB_PASSWORD || "",
+  MONGODB_HOST: process.env.MONGODB_HOST || "0.0.0.0",
 };
 logger.warn(
   `[${TAG}] Running in ${config.APP_ENV === EAPP_ENV.DEVELOPMENT ? "LOCAL" : "PRODUCTION"} environment`,
